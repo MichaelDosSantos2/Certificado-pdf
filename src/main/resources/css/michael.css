@@ -1,0 +1,22 @@
+.button{
+-fx-background-color: #1976D2;
+-fx-text-fill: white;
+-fx-font-weight: bold;
+-fx-background-radius: 5;
+-fx-cursor: hand;
+-fx-padding: 8 15;
+}
+.button:hover{
+-fx-background-color: #1565C0;
+}
+.button:pressed{
+-fx-background-color: #0D47A1;
+}
+.boton-principal{
+-fx-background-color: #1976D2;
+-fx-text-fill: negro;
+}
+.etiqueta{
+-fx-font-weight: blod; // revisar las etiquetas
+-fx-text-fill: green;
+}
