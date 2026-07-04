@@ -3,14 +3,25 @@ package controller;
 import java.io.File;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TitledPane;
 import javafx.stage.FileChooser;
-
+import javafx.stage.Stage;
 import model.Certificado;
 import model.TipoCertificado;
 import service.PdfService;
+
+import java.util.List;
+import java.awt.Desktop;
+import java.nio.file.Path;
+import java.util.List;
+
+
+import service.ExcelService;
 
 public class PdfController {
 
@@ -79,9 +90,67 @@ public class PdfController {
     private Label lblMensaje;
 
     private File archivoPDF;
+    private PdfService pdfService =
+            new PdfService();
+    @FXML
+    private void generarDesdeExcel() {
+
+        if (certificados == null || certificados.isEmpty()) {
+
+            lblMensaje.setText("Primero seleccione un Excel.");
+
+            return;
+        }
+
+        try {
+
+            for (Certificado c : certificados) {
+
+                pdfService.generar(c, tipo);
+            }
+
+            lblMensaje.setText(
+                    certificados.size() +
+                    " certificados generados correctamente.");
+
+        } catch (Exception e) {
+
+            lblMensaje.setText(e.getMessage());
+        }
+    }
+    @FXML
+    private void seleccionarPDF() {
+
+        FileChooser chooser =
+                new FileChooser();
+
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(
+                        "PDF",
+                        "*.pdf"));
+
+        archivoPDF =
+                chooser.showOpenDialog(null);
+
+        if (archivoPDF != null) {
+
+            lblArchivo.setText(
+                    archivoPDF.getName());
+        }
+    }
     
     @FXML
     private Label lblTipo;
+    
+    @FXML
+    private Label lblExcel;
+
+    private File archivoExcel;
+
+    private List<Certificado> certificados;
+
+    private ExcelService excelService =
+            new ExcelService();
     
     private TipoCertificado tipo;
 
@@ -94,8 +163,15 @@ public class PdfController {
                 "Certificado: " + tipo.name());
     }
 
-    private PdfService pdfService =
-            new PdfService();
+    @FXML
+    private void volverAlMenu() throws Exception {
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/view/seleccion-view.fxml"));
+        Parent root = loader.load();
+        
+        Stage stage = (Stage) lblTipo.getScene().getWindow();
+        stage.setScene(new Scene(root));
+    }
 
     
 
@@ -168,11 +244,54 @@ public class PdfController {
 
             lblMensaje.setText(
                     "PDF generado");
+            
+        } catch (Exception e) {
 
+            lblMensaje.setText(
+                    e.getMessage());
+        }}
+            @FXML
+            private void seleccionarExcel() {
+
+                try {
+
+                    FileChooser chooser = new FileChooser();
+
+                    chooser.getExtensionFilters().add(
+
+                            new FileChooser.ExtensionFilter(
+
+                                    "Excel",
+
+                                    "*.xlsx"));
+
+                    archivoExcel = chooser.showOpenDialog(null);
+
+                    if (archivoExcel != null) {
+                    	certificados = excelService.leerExcel(
+                    	        archivoExcel,
+                    	        tipo);
+                       
+                       
+                        lblExcel.setText(
+
+                                archivoExcel.getName()
+
+                                + " (" +
+
+                                certificados.size()
+
+                                + " registros)");
+
+                        lblMensaje.setText(
+
+                                "Excel cargado correctamente.");
+
+                    }
+                    
         } catch (Exception e) {
 
             lblMensaje.setText(
                     e.getMessage());
         }
-    }
-}
+            }}

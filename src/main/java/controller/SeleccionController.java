@@ -23,35 +23,35 @@ public class SeleccionController {
     }
 
     @FXML
-    private void continuar() throws IOException {
+    private void continuar() {
 
-        TipoCertificado tipo =
-                cmbTipo.getValue();
+        try {
 
-        if (tipo == null) {
-            return;
-        }
+            System.out.println("Entró al método continuar");
 
-        FXMLLoader loader =
-                new FXMLLoader(
-                        getClass().getResource(
-                                "/view/pdf-view.fxml"));
+            TipoCertificado tipo = cmbTipo.getValue();
 
-        Scene scene =
-                new Scene(loader.load());
+            if (tipo == null) {
+                System.out.println("No seleccionó ningún tipo.");
+                return;
+            }
 
-        scene.getStylesheets().add(
-        		getClass()
-        		.getResource("/css/michael.css")
-        		.toExternalForm());
-       PdfController controller =
-                loader.getController();
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/pdf-view.fxml"));
 
-        controller.setTipoCertificado(tipo);
+            Scene scene = new Scene(loader.load());
 
-        Stage stage =
-                (Stage) cmbTipo.getScene().getWindow();
+            PdfController controller = loader.getController();
 
-        stage.setScene(scene);
-    }
-}
+            controller.setTipoCertificado(tipo);
+
+            Stage stage = (Stage) cmbTipo.getScene().getWindow();
+
+            stage.setScene(scene);
+
+            System.out.println("Cambio de ventana correcto.");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }}}
+    

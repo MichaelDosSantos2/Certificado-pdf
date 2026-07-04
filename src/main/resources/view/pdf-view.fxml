@@ -6,13 +6,21 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.control.Separator?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="controller.PdfController"
       spacing="15"
       alignment="CENTER">
-
+           <HBox alignment="CENTER_LEFT">
+                 <Button text="← Volver al Menu"
+                    onAction="#volverAlMenu"
+                     style="-fx-background-color: transparent;
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-cursor: hand;
+                       -fx-underline: true;"/>
+    		  </HBox>  
     <TitledPane text="Datos Personales" expanded="true">
 
         <VBox spacing="10" alignment="CENTER">
@@ -59,8 +67,20 @@
                     onAction="#generarCertificado"
                     styleClass="boton-principal"/>
 
-            <Label fx:id="lblMensaje"/>
+          
 
+<Separator/>
+
+<Button text="Seleccionar Excel"
+        onAction="#seleccionarExcel"/>
+
+<Label fx:id="lblExcel"
+       text="Sin Excel seleccionado"/>
+
+<Button text="Generar desde Excel"
+        onAction="#generarDesdeExcel"/>
+
+<Label fx:id="lblMensaje"/>
         </VBox>
 
     </TitledPane>
